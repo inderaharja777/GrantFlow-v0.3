@@ -899,19 +899,156 @@ function scholarship() {
 }
 
 function funnel() {
-  const t = total(picked()),
-    steps = [
-      ["Pendaftar", t.applicants],
-      ["Lolos Administrasi", t.admin],
-      ["Lolos Seleksi", t.selected],
-      ["Penerima Beasiswa", t.accepted],
-    ];
-  let drops = steps
-    .slice(1)
-    .map((s, i) => ({ from: steps[i][0], to: s[0], loss: steps[i][1] - s[1] }))
-    .sort((a, b) => b.loss - a.loss);
-  return `<div class="card-grid">${steps.map((s, i) => counter(s[0], s[1], i === 0 ? "Basis seluruh peserta" : pct(s[1], steps[i - 1][1]) + "% dari tahap sebelumnya", ["users", "check", "chart", "cap"][i], "", 0, i)).join("")}</div><div class="panel-grid"><section class="card stagger" style="--delay:200ms"><h3 class="panel-title">Selection Funnel</h3><p class="panel-sub">Perjalanan peserta dari pendaftaran hingga penerimaan.</p>${steps.map((s, i) => bar(s[0], s[1], Math.max(1, t.applicants), i ? "Lanjut " + pct(s[1], steps[i - 1][1]) + "%" : "Tahap pertama")).join("")}</section><section class="card stagger" style="--delay:280ms"><h3 class="panel-title">Funnel Insights</h3><p class="panel-sub">Identifikasi tahap dengan penurunan terbesar.</p><div class="insight"><strong>Penurunan Peserta Terbesar</strong><p>${t.applicants ? `${esc(drops[0].from)} → ${esc(drops[0].to)}: ${fmt(drops[0].loss)} peserta tidak melanjutkan.` : "Belum ada data untuk dianalisis."}</p></div><div class="insight"><strong>Overall Acceptance</strong><p>${pct(t.accepted, t.applicants)}% dari total pendaftar akhirnya menerima beasiswa.</p></div></section></div>`;
+  const t = total(picked());
+
+  const steps = [
+    { label: "Pendaftar", value: t.applicants },
+    { label: "Lolos Administrasi", value: t.admin },
+    { label: "Lolos Seleksi", value: t.selected },
+    { label: "Penerima Beasiswa", value: t.accepted },
+  ];
+
+  const drops = steps.slice(1).map((step, i) => ({
+    from: steps[i].label,
+    to: step.label,
+    loss: steps[i].value - step.value,
+  }));
+
+  const biggestDrop = [...drops].sort((a, b) => b.loss - a.loss)[0];
+
+  const funnelVisual = steps
+    .map((step, i) => {
+      const overallRate =
+        t.applicants > 0 ? (step.value / t.applicants) * 100 : 0;
+
+      // Lebar bertingkat supaya seluruh tahap tetap terbaca
+      const width = 100 - i * 13;
+
+      const dropInfo =
+        i < steps.length - 1
+          ? `
+        <div class="gf-funnel-transition">
+          <span class="gf-funnel-arrow">↓</span>
+          <span>
+            ${fmt(Math.max(0, step.value - steps[i + 1].value))}
+            peserta berkurang
+          </span>
+        </div>
+      `
+          : "";
+
+      return `
+      <div class="gf-funnel-stage-wrap">
+        <div class="gf-funnel-stage gf-funnel-stage-${i + 1}"
+             style="--stage-width:${width}%">
+
+          <div class="gf-funnel-stage-label">
+            ${step.label}
+          </div>
+
+          <div class="gf-funnel-stage-number">
+            ${fmt(step.value)}
+          </div>
+
+          <div class="gf-funnel-stage-percent">
+            ${overallRate.toFixed(1)}% dari pendaftar
+          </div>
+        </div>
+
+        ${dropInfo}
+      </div>
+    `;
+    })
+    .join("");
+
+  return `
+    <div class="card-grid">
+      ${steps
+        .map((step, i) =>
+          counter(
+            step.label,
+            step.value,
+            i === 0
+              ? "Basis seluruh peserta"
+              : pct(step.value, steps[i - 1].value) + "% dari tahap sebelumnya",
+            ["users", "check", "chart", "cap"][i],
+            "",
+            0,
+            i,
+          ),
+        )
+        .join("")}
+    </div>
+
+    <div class="panel-grid">
+
+      <section class="card stagger gf-funnel-panel"
+               style="--delay:200ms">
+
+        <h3 class="panel-title">
+          Selection Funnel
+        </h3>
+
+        <p class="panel-sub">
+          Perjalanan peserta dari pendaftaran
+          hingga penerimaan beasiswa.
+        </p>
+
+        <div class="gf-funnel-visual"
+             role="group"
+             aria-label="Tahapan seleksi beasiswa">
+
+          ${funnelVisual}
+
+        </div>
+
+        <p class="gf-funnel-note">
+          Persentase dihitung terhadap total pendaftar.
+          Jumlah peserta mengikuti data Supabase
+          dan filter program yang aktif.
+        </p>
+
+      </section>
+
+      <section class="card stagger"
+               style="--delay:280ms">
+
+        <h3 class="panel-title">
+          Funnel Insights
+        </h3>
+
+        <p class="panel-sub">
+          Identifikasi tahap dengan penurunan terbesar.
+        </p>
+
+        <div class="insight">
+          <strong>Penurunan Peserta Terbesar</strong>
+          <p>
+            ${
+              t.applicants && biggestDrop
+                ? `${biggestDrop.from} → ${biggestDrop.to}:
+                 ${fmt(biggestDrop.loss)}
+                 peserta tidak melanjutkan.`
+                : "Belum ada data untuk dianalisis."
+            }
+          </p>
+        </div>
+
+        <div class="insight">
+          <strong>Overall Acceptance</strong>
+          <p>
+            ${pct(t.accepted, t.applicants)}%
+            dari total pendaftar akhirnya
+            menerima beasiswa.
+          </p>
+        </div>
+
+      </section>
+
+    </div>
+  `;
 }
+
 function input(name, label, type = "number") {
   return `<div class="field"><label for="${name}">${label}</label><input name="${name}" id="${name}" type="${type}" ${type === "number" ? 'min="0" step="1"' : ""} required></div>`;
 }
@@ -986,13 +1123,22 @@ function render() {
 
   el("pageDescription").textContent = titles[page][1];
   el("crumb").textContent = titles[page][0];
+
   document.querySelectorAll(".nav-btn").forEach((b) => {
+    const isActive = b.dataset.page === page;
+
+    b.classList.toggle("active", isActive);
+
+    if (isActive) {
+      b.setAttribute("aria-current", "page");
+    } else {
+      b.removeAttribute("aria-current");
+    }
+
     b.disabled = false;
     b.removeAttribute("title");
-    b.addEventListener("click", () => {
-      navigate(b.dataset.page);
-    });
   });
+
   el("pageContent").innerHTML = {
     overview,
     scholarships: scholarship,
@@ -1167,13 +1313,9 @@ document.addEventListener("keydown", (e) => {
 });
 
 document.querySelectorAll(".nav-btn").forEach((b) => {
-  if (b.dataset.page === "manage") {
-    b.disabled = true;
-    b.title = "Manage Data sedang disambungkan ke Supabase.";
-    return;
-  }
-
-  b.addEventListener("click", () => navigate(b.dataset.page));
+  b.addEventListener("click", () => {
+    navigate(b.dataset.page);
+  });
 });
 
 el("programFilter").addEventListener("change", (e) => {
