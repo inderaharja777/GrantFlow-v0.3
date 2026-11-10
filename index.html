@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7faff" />
+    <meta
+      name="description"
+      content="GrantFlow — dashboard analitik dan simulasi beasiswa yang lebih jelas, intuitif, dan modern."
+    />
+    <title>GrantFlow — Scholarship Insights, Made Simple</title>
+    <link rel="stylesheet" href="css/public.css" />
+    <script src="js/landing.js" defer></script>
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body class="landing-page">
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+    <header class="site-header shell">
+      <a class="identity" href="index.html" aria-label="GrantFlow Beranda"
+        ><span class="identity-logo">G<span class="logo-dot"></span></span
+        ><span class="identity-word"
+          >GrantFlow<small>Scholarship intelligence</small></span
+        ></a
+      >
+      <nav class="site-nav" aria-label="Navigasi utama">
+        <a href="#features">Fitur</a><a href="#how-it-works">Cara Kerja</a
+        ><a href="#preview">Preview</a>
+      </nav>
+      <div class="header-actions">
+        <a href="auth.html?mode=login" class="text-link">Masuk</a
+        ><a class="btn btn-primary btn-sm" href="auth.html?mode=register"
+          >Mulai Sekarang <span aria-hidden="true">↗</span></a
+        >
+      </div>
+      <button
+        class="mobile-menu-button"
+        id="mobileMenu"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobileNav"
+        aria-label="Tampilkan navigasi"
+      >
+        ☰
+      </button>
+    </header>
+    <nav
+      class="mobile-nav shell"
+      id="mobileNav"
+      aria-label="Navigasi mobile"
+      hidden
+    >
+      <a href="#features">Fitur</a><a href="#how-it-works">Cara Kerja</a
+      ><a href="#preview">Preview</a><a href="auth.html?mode=login">Masuk</a
+      ><a href="auth.html?mode=register">Daftar</a>
+    </nav>
+    <main>
+      <section class="hero-section shell">
+        <div class="hero-copy reveal">
+          <div class="eyebrow-pill">
+            <span class="live-dot"></span> Scholarship Analytics Platform
+            <span class="pill-arrow">↗</span>
+          </div>
+          <h1>
+            Every scholarship.<br /><span class="gradient-text"
+              >One clear picture.</span
+            >
+          </h1>
+          <p class="hero-description">
+            Dari jumlah pendaftar sampai penerima beasiswa, semuanya jadi lebih
+            mudah dipahami. Satu dashboard untuk memantau, menganalisis, dan
+            mengambil keputusan.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-lg" href="auth.html?mode=register"
+              >Jelajahi GrantFlow <span aria-hidden="true">↗</span></a
+            ><a class="btn btn-outline btn-lg" href="#preview"
+              >Lihat Preview <span aria-hidden="true">↓</span></a
+            >
+          </div>
+          <div class="hero-proof">
+            <div class="proof-symbols" aria-hidden="true">
+              <span>✦</span><span>◈</span><span>✳</span>
+            </div>
+            <span
+              ><strong>Built for clarity</strong
+              ><small>Dashboard demonstrasi • 100% data simulasi</small></span
+            >
+          </div>
+        </div>
+        <div class="hero-visual reveal" style="--reveal-delay: 120ms">
+          <div class="hero-visual-glow" aria-hidden="true"></div>
+          <div class="floating-chip chip-top">
+            <span class="chip-emblem">↗</span
+            ><span><strong>+12.5%</strong><small>Growth Insight</small></span>
+          </div>
+          <div class="mockup-window spotlight-card" id="preview">
+            <div class="mockup-top">
+              <span class="mock-dots"><i></i><i></i><i></i></span
+              ><span>grantflow / overview</span
+              ><span class="mock-top-icon">✧</span>
+            </div>
+            <div class="mockup-body">
+              <div class="mock-left">
+                <div class="mock-brand">G<span>GrantFlow</span></div>
+                <div class="mock-menu active">◫ <span>Overview</span></div>
+                <div class="mock-menu">♧ <span>Scholarships</span></div>
+                <div class="mock-menu">▽ <span>Selection Funnel</span></div>
+                <div class="mock-menu">▤ <span>Manage Data</span></div>
+                <div class="mock-menu">✧ <span>AI Assistant</span></div>
+                <div class="mock-side-line"></div>
+                <div class="mock-side-line short"></div>
+              </div>
+              <div class="mock-main">
+                <div class="mock-greeting">
+                  <span
+                    ><small>MONITORING</small
+                    ><strong>Dashboard Overview</strong></span
+                  ><span class="mock-demo">● Demo Data</span>
+                </div>
+                <div class="mock-stat-row">
+                  <div class="mock-stat">
+                    <small>Total Pendaftar</small
+                    ><strong class="preview-counter" data-value="1250"
+                      >1.250</strong
+                    ><span>↗ 12,5% periode ini</span>
+                  </div>
+                  <div class="mock-stat">
+                    <small>Penerima</small
+                    ><strong class="preview-counter" data-value="400"
+                      >400</strong
+                    ><span>✓ Seleksi selesai</span>
+                  </div>
+                  <div class="mock-stat">
+                    <small>Tingkat Lolos</small><strong>32%</strong
+                    ><span>↗ Performa positif</span>
+                  </div>
+                </div>
+                <div class="mock-chart">
+                  <div class="mock-chart-head">
+                    <strong>Scholarship Performance</strong><span>2026 ▾</span>
+                  </div>
+                  <div class="mock-chart-grid">
+                    <div class="mock-chart-bars">
+                      <div class="mock-bar-group">
+                        <span style="--bar-h: 76%"></span><i>KIP</i>
+                      </div>
+                      <div class="mock-bar-group">
+                        <span style="--bar-h: 56%"></span><i>Prestasi</i>
+                      </div>
+                      <div class="mock-bar-group">
+                        <span style="--bar-h: 43%"></span><i>Bantuan</i>
+                      </div>
+                      <div class="mock-bar-group">
+                        <span style="--bar-h: 66%"></span><i>Leader</i>
+                      </div>
+                      <div class="mock-bar-group">
+                        <span style="--bar-h: 37%"></span><i>Lainnya</i>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="mock-progress">
+                  <span
+                    ><b>Selection funnel</b
+                    ><small>Administrasi → Seleksi → Penerima</small></span
+                  >
+                  <div><i></i></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="floating-chip chip-bottom">
+            <span class="chip-emblem chip-star">✦</span
+            ><span
+              ><strong>AI-powered insights</strong
+              ><small>Know more, decide better.</small></span
+            >
+          </div>
+        </div>
+      </section>
+      <section class="trust-strip shell reveal">
+        <span>BUILT FOR A SMARTER WORKFLOW</span>
+        <div>
+          <span>◈ Smart Analytics</span><span>✧ AI Insights</span
+          ><span>⇄ Automation Ready</span><span>▦ Multi Scholarships</span>
+        </div>
+      </section>
+      <section id="features" class="section-block shell">
+        <div class="section-heading reveal">
+          <div>
+            <span class="section-kicker">WHY GRANTFLOW</span>
+            <h2>
+              Powerful insights.<br /><span class="gradient-text"
+                >Without the complexity.</span
+              >
+            </h2>
+          </div>
+          <p>
+            Fitur yang memang dibutuhkan pengelola beasiswa. Sederhana dipakai,
+            lengkap untuk analisis.
+          </p>
+        </div>
+        <div class="features-grid">
+          <article class="feature-card spotlight-card reveal">
+            <div class="feature-icon icon-blue">◫</div>
+            <h3>Analytics Overview</h3>
+            <p>
+              Ringkasan pendaftar, seleksi, penerima, dan kuota dalam satu
+              pandangan.
+            </p>
+            <span class="feature-arrow">↗</span>
+          </article>
+          <article
+            class="feature-card spotlight-card reveal"
+            style="--reveal-delay: 70ms"
+          >
+            <div class="feature-icon icon-cyan">♧</div>
+            <h3>Scholarship Comparison</h3>
+            <p>
+              Bandingkan performa berbagai program beasiswa secara lebih jelas.
+            </p>
+            <span class="feature-arrow">↗</span>
+          </article>
+          <article
+            class="feature-card spotlight-card reveal"
+            style="--reveal-delay: 140ms"
+          >
+            <div class="feature-icon icon-purple">✧</div>
+            <h3>AI Assistant <small>Coming next</small></h3>
+            <p>
+              Asisten analisis yang akan membantu menjelaskan insight
+              berdasarkan data.
+            </p>
+            <span class="feature-arrow">↗</span>
+          </article>
+        </div>
+      </section>
+      <section id="how-it-works" class="workflow-section">
+        <div class="shell workflow-layout">
+          <div class="reveal">
+            <span class="section-kicker">SIMPLE BY DESIGN</span>
+            <h2>
+              From raw data<br />to
+              <span class="gradient-text">real clarity.</span>
+            </h2>
+            <p>
+              Alur yang ringkas dan mudah dimengerti. Semua proses dilakukan
+              dengan data simulasi untuk demonstrasi.
+            </p>
+            <a class="inline-cta" href="auth.html?mode=register"
+              >Coba sekarang <span>↗</span></a
+            >
+          </div>
+          <div class="steps">
+            <div class="step reveal">
+              <span class="step-num">01</span>
+              <div>
+                <h3>Kelola data beasiswa</h3>
+                <p>Masukkan statistik beberapa program melalui satu tempat.</p>
+              </div>
+            </div>
+            <div class="step reveal">
+              <span class="step-num">02</span>
+              <div>
+                <h3>Jelajahi analisis</h3>
+                <p>Bandingkan program, pantau funnel, dan temukan pola.</p>
+              </div>
+            </div>
+            <div class="step reveal">
+              <span class="step-num">03</span>
+              <div>
+                <h3>Ambil keputusan lebih jelas</h3>
+                <p>
+                  Gunakan ringkasan visual untuk memahami apa yang perlu
+                  diperhatikan.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="closing-section shell reveal">
+        <div class="closing-panel spotlight-card">
+          <div class="closing-orbit" aria-hidden="true"></div>
+          <span class="closing-eyebrow">YOUR DATA. YOUR CLARITY.</span>
+          <h2>Make every insight<br /><span>count.</span></h2>
+          <p>Mulai jelajahi GrantFlow dengan dataset beasiswa simulasi.</p>
+          <a href="auth.html?mode=register" class="btn btn-white btn-lg"
+            >Get Started <span>↗</span></a
+          >
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer shell">
+      <a class="identity" href="index.html"
+        ><span class="identity-logo small">G</span
+        ><span class="identity-word"
+          >GrantFlow<small>Scholarship intelligence</small></span
+        ></a
+      ><span>© 2026 GrantFlow · Built for learning · All data is simulated</span
+      ><a href="#" id="backToTop">Kembali ke atas ↑</a>
+    </footer>
+  </body>
+</html>

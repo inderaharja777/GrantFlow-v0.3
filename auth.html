@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f7faff" />
+    <title>Masuk / Daftar | GrantFlow</title>
+    <link rel="stylesheet" href="css/public.css" />
+    <script
+      src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
+      defer
+    ></script>
+    <script src="js/supabase.js" defer></script>
+    <script src="js/toast.js" defer></script>
+    <script src="js/auth.js" defer></script>
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body class="auth-page">
+    <div class="auth-layout">
+      <section class="auth-showcase">
+        <a class="identity identity-light" href="index.html"
+          ><span class="identity-logo">G<span class="logo-dot"></span></span
+          ><span class="identity-word"
+            >GrantFlow<small>Scholarship intelligence</small></span
+          ></a
+        >
+        <div class="auth-showcase-content">
+          <div class="auth-badge">✦ Scholarship Analytics Platform</div>
+          <h1>Better data.<br /><span>Brighter decisions.</span></h1>
+          <p>
+            Semua insight beasiswa dalam satu tempat yang sederhana, cerdas, dan
+            menyenangkan digunakan.
+          </p>
+          <div class="auth-illustration">
+            <div class="auth-floating-stats">
+              <span>↗</span>
+              <div>
+                <small>Applications analyzed</small
+                ><strong>1,250 <em>+12.5%</em></strong>
+              </div>
+            </div>
+            <div class="auth-bars" aria-hidden="true">
+              <i style="--h: 42%"></i><i style="--h: 66%"></i
+              ><i style="--h: 51%"></i><i style="--h: 88%"></i
+              ><i style="--h: 65%"></i><i style="--h: 97%"></i
+              ><i style="--h: 78%"></i>
+            </div>
+            <div class="auth-analysis">
+              ✧ <span>Insight, made simple.</span>
+            </div>
+          </div>
+        </div>
+        <span class="auth-bottom">100% demo data · A learning prototype</span>
+      </section>
+      <section class="auth-form-side">
+        <a class="back-home" href="index.html">← Kembali ke beranda</a>
+        <div class="auth-form-shell">
+          <div class="auth-tabs" role="tablist" aria-label="Akun GrantFlow">
+            <button
+              type="button"
+              class="auth-tab active"
+              id="loginTab"
+              role="tab"
+              aria-selected="true"
+              aria-controls="loginPanel"
+            >
+              Masuk</button
+            ><button
+              type="button"
+              class="auth-tab"
+              id="registerTab"
+              role="tab"
+              aria-selected="false"
+              aria-controls="registerPanel"
+            >
+              Daftar
+            </button>
+          </div>
+          <div id="loginPanel" role="tabpanel" aria-labelledby="loginTab">
+            <span class="auth-kicker">WELCOME BACK 👋</span>
+            <h2>Masuk ke GrantFlow</h2>
+            <p class="auth-intro">
+              Lanjutkan analisis beasiswa dari dashboard kamu.
+            </p>
+            <form id="loginForm">
+              <div class="form-group">
+                <label for="loginEmail">Alamat Email</label
+                ><input
+                  type="email"
+                  id="loginEmail"
+                  name="email"
+                  placeholder="nama@email.com"
+                  autocomplete="email"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="loginPassword">Password</label>
+                <div class="password-wrap">
+                  <input
+                    type="password"
+                    id="loginPassword"
+                    name="password"
+                    placeholder="Masukkan password"
+                    autocomplete="current-password"
+                    required
+                  /><button
+                    type="button"
+                    class="password-toggle"
+                    data-toggle="loginPassword"
+                    aria-label="Tampilkan password"
+                  >
+                    Lihat
+                  </button>
+                </div>
+              </div>
+              <p class="form-alert" id="loginError" role="alert" hidden></p>
+              <button class="btn btn-primary btn-full" type="submit">
+                Masuk ke Dashboard <span>↗</span>
+              </button>
+            </form>
+            <div class="divider-label">atau</div>
+            <button type="button" class="btn btn-demo btn-full" id="demoLogin">
+              ✦ Coba sebagai Demo Admin
+            </button>
+            <p class="auth-switch">
+              Belum punya akun?
+              <button type="button" data-switch="register">
+                Daftar sekarang
+              </button>
+            </p>
+          </div>
+          <div
+            id="registerPanel"
+            role="tabpanel"
+            aria-labelledby="registerTab"
+            hidden
+          >
+            <span class="auth-kicker">LET'S GET STARTED ✦</span>
+            <h2>Buat akun GrantFlow</h2>
+            <p class="auth-intro">
+              Buat akun lokal untuk mencoba dashboard demo.
+            </p>
+            <form id="registerForm">
+              <div class="form-group">
+                <label for="registerName">Nama Lengkap</label
+                ><input
+                  id="registerName"
+                  name="name"
+                  autocomplete="name"
+                  placeholder="Nama kamu"
+                  minlength="2"
+                  maxlength="60"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="registerEmail">Alamat Email</label
+                ><input
+                  type="email"
+                  id="registerEmail"
+                  name="email"
+                  autocomplete="email"
+                  placeholder="nama@email.com"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="registerPassword">Password</label>
+                <div class="password-wrap">
+                  <input
+                    type="password"
+                    id="registerPassword"
+                    name="password"
+                    autocomplete="new-password"
+                    placeholder="Minimal 8 karakter"
+                    minlength="8"
+                    required
+                  /><button
+                    type="button"
+                    class="password-toggle"
+                    data-toggle="registerPassword"
+                    aria-label="Tampilkan password"
+                  >
+                    Lihat
+                  </button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="registerConfirm">Konfirmasi Password</label>
+                <div class="password-wrap">
+                  <input
+                    type="password"
+                    id="registerConfirm"
+                    name="confirm"
+                    autocomplete="new-password"
+                    placeholder="Ulangi password"
+                    minlength="8"
+                    required
+                  /><button
+                    type="button"
+                    class="password-toggle"
+                    data-toggle="registerConfirm"
+                    aria-label="Tampilkan password"
+                  >
+                    Lihat
+                  </button>
+                </div>
+              </div>
+              <p class="form-alert" id="registerError" role="alert" hidden></p>
+              <button class="btn btn-primary btn-full" type="submit">
+                Buat Akun Demo <span>↗</span>
+              </button>
+            </form>
+            <p class="auth-switch">
+              Sudah punya akun?
+              <button type="button" data-switch="login">Masuk di sini</button>
+            </p>
+          </div>
+          <div class="auth-demo-note">
+            <strong>ⓘ Mode prototipe</strong
+            ><span
+              >Login dan register menggunakan penyimpanan browser lokal, bukan
+              autentikasi aman. Jangan gunakan email atau password asli.
+              Supabase Auth akan dihubungkan pada tahap berikutnya.</span
+            >
+          </div>
+        </div>
+        <div class="auth-copyright">
+          © 2026 GrantFlow · Scholarship Intelligence
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
